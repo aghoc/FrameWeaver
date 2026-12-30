@@ -43,7 +43,7 @@ jobs:
           Copy-Item target/x86_64-pc-windows-msvc/release/fw-probe.exe dist/
           Copy-Item THIRD_PARTY_NOTICES.md dist/
           $hash = (Get-FileHash dist/fw-probe.exe -Algorithm SHA256).Hash.ToLower()
-          "$hash  fw-probe.exe" | Set-Content dist/SHA256SUMS.txt
+          "$hash  fw-probe.exe`n" | Set-Content dist/SHA256SUMS.txt -NoNewline
 
       - uses: actions/upload-artifact@v7
         with:

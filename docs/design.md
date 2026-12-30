@@ -69,7 +69,8 @@ Explorer 재시작(`TaskbarCreated`), 모니터 변경, `WorkerW` 재생성 때 
 ## 기술 선택
 
 - **언어:** Rust, `windows`와 `webview2-com` 크레이트.
-- **설정 화면(제안):** WebView2 위의 HTML. 웹 배경 때문에 이미 필요한 구성 요소이고 디자인이 자유롭다. 창을 닫으면 프로세스가 끝나 상주 메모리에 영향이 없다.
+- **설정 화면:** WebView2 위의 HTML(`ui/`, 빌드 과정 없음). 웹 배경 때문에 이미 필요한 구성 요소이고 디자인이 자유롭다. 창을 닫으면 프로세스가 끝나 상주 메모리에 영향이 없다.
+- **글꼴:** Pretendard 가변 글꼴을 `ui/fonts/`에 넣어 함께 배포한다.
 - **프로세스 간 통신:** 이름 있는 파이프 + JSON.
 
 ## 메모리 측정 기준
@@ -112,6 +113,9 @@ MIT·Apache-2.0 코드를 가져오면 저작권 고지를 `THIRD_PARTY_NOTICES.
 
 ## 개발과 배포
 
+- 설정 화면은 맥에서 `node tools/preview.mjs`를 실행하고 http://localhost:5180 에서 본다. `ui/`의 파일을 저장하면 새로고침된다.
+- 화면은 `ui/bridge.js`로만 윈도우 기능을 부른다. 앱 밖에서는 `ui/mock.js`의 예시 데이터로 동작하고, 앱에는 `mock.js`를 넣지 않는다.
+- 다른 상황은 주소로 본다: `?scene=empty`(배경 없음), `?scene=single`(모니터 하나), `?scene=error`(연결 실패).
 - 맥에서는 코드를 쓰고 `cargo clippy --target x86_64-pc-windows-msvc --workspace --all-targets`로 검사한다. 맥에서 `.exe`를 만들지 않는다.
 - `.exe`는 GitHub Actions의 Windows 환경에서 만든다([build.yml](../.github/workflows/build.yml)). `main`에 올리거나 PR을 열면 빌드만 하고, `v*` 태그를 올리면 릴리스까지 만든다.
 - 태그는 `Cargo.toml`의 버전과 같아야 한다. 예: 버전 `0.1.0` → 태그 `v0.1.0`.

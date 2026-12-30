@@ -6,8 +6,9 @@ FrameWeaver는 아래 프로젝트를 참고하거나 사용해 만들었습니�
 |---|---|---|
 | [rustpaper](https://github.com/kagian2/rustpaper) | 바탕화면 삽입 참고 | Copyright (c) 2026 kagian2 |
 | [windows-rs](https://github.com/microsoft/windows-rs) | Windows API 라이브러리 | Copyright (c) Microsoft Corporation. |
+| [Pretendard](https://github.com/orioncactus/pretendard) 1.3.9 | 설정 화면 글꼴 | Copyright (c) 2021, Kil Hyung-jin |
 
-두 프로젝트에는 다음 MIT 라이선스가 적용됩니다.
+Pretendard에는 [SIL Open Font License 1.1](ui/fonts/LICENSE.txt)이 적용됩니다. 나머지 두 프로젝트에는 다음 MIT 라이선스가 적용됩니다.
 
 ```text
 MIT License
